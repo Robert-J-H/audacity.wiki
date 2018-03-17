@@ -122,4 +122,72 @@ What should be added:
 * Source (text, piped output from previous command)  
 * Target (output window, Audacity log, file (append), TrackPanelAx::MessageForScreenReader. i.e. temporarily renaming track name)
 
+### 2.9 Screenshot (short format)...
 
+### 2.10 Move Mouse...
+
+### 2.11 Compare Audio...
+
+### 2.12 Get Preference... 
+
+### 2.13 Set Preference... 
+
+### 2.14 Set Clip
+
+### 2.15 Set Envelope...
+
+### 2.16 Set Label
+
+### 2.17 Set Project
+
+### 2.18 Set Track
+(47 items, 36 taps needed for one cycle)  
+This entry should actually be called "Set Track Properties"  
+18 keys are currently available (see below).
+Some are missing, such as:
+
+* Sample Rate
+* Sample Format
+* Orientation (Left/Center/Right)
+* Font (Label Tracks)
+* Time Track properties (range, linear scale etc.)
+* Note track properties (octave up/down, velocity, MIDI Channel)
+
+This is nice to have but intimidating as a single dialog.
+
+What can be done?
+There's of course the same approach possible as for the Select dialog, i.e. arranging the properties in tabs. 
+The visual properties should be separated from general ones that have an impact on the audio itself.
+
+At the beginning, there's "Index".
+This is not necessary, we have the select command that can be used to select a specific track.
+The "Focused" property does not really fit into this context.  
+The question is what one wants to achieve with changing the focus. Examples:
+
+* move focus relatively 
+* Create fake "Group" commands (by skipping tracks)
+* Moving focused tracks around
+* Deselect all but the focused track
+* Other...
+
+key:"Track", type:"int", default:"unchanged",
+key:"Channel", type:"int", default:"unchanged",
+key:"Name", type:"string", default:"unchanged",
+key:"Pan", type:"double", default:"unchanged",
+key:"Gain", type:"double", default:"unchanged",
+key:"Height", type:"int", default:"unchanged",
+key:"Display", type:"enum", default:"unchanged", enum:
+  [ "Waveform", "Spectrogram" ],
+key:"Scale", type:"enum", default:"unchanged", enum:
+  [ "Linear", "dB" ],
+key:"Color", type:"enum", default:"unchanged", enum:
+  [ "Color0", "Color1", "Color2", "Color3" ],
+key:"SpecPrefs", type:"bool", default:"unchanged",
+key:"VZoom", type:"enum", default:"unchanged", enum:
+  [ "Reset", "Times2", "HalfWave" ],
+key:"SpectralSel", type:"bool", default:"unchanged",
+key:"GrayScale", type:"bool", default:"unchanged",
+key:"Selected", type:"bool", default:"unchanged",
+key:"Focused", type:"bool", default:"unchanged",
+key:"Solo", type:"bool", default:"unchanged",
+key:"Mute", type:"bool", default:"unchanged" ], 
